@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://b10arp875c66u"]
+
+[ext_resource type="Texture2D" path="res://icon.svg" id="1_0xm2m"]
+[ext_resource type="Script" path="res://player.gd" id="1_ig7tw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_texture = ExtResource("1_0xm2m")
+uv1_scale = Vector3(4, 4, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t4qo1"]
+material = SubResource("StandardMaterial3D_h2yge")
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hhcb3"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_t4qo1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_color = Color(0.63162464, 0.30708444, 0.14878622, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hhcb3"]
+
+[node name="Main" type="Node3D" unique_id=1645564126]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=613760709]
+environment = SubResource("Environment_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1699587351]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1654404104]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1128753554]
+mesh = SubResource("BoxMesh_t4qo1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=382368809]
+shape = SubResource("BoxShape3D_hhcb3")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=442115167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7770579, 0)
+script = ExtResource("1_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=616885834]
+mesh = SubResource("CapsuleMesh_t4qo1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1411776471]
+shape = SubResource("CapsuleShape3D_hhcb3")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player" unique_id=1842601135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35226035, 0)
+spring_length = 3.0
+margin = 0.2
+
+[node name="CameraOffset" type="Node3D" parent="Player/SpringArm3D" unique_id=2051900121]
+
+[node name="Camera3D" type="Camera3D" parent="Player/SpringArm3D/CameraOffset" unique_id=1795504224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9045881, 0.22932053, 0)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=389174275]
+
+[node name="Crosshair" type="ColorRect" parent="HUD" unique_id=1089831303]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.8)
