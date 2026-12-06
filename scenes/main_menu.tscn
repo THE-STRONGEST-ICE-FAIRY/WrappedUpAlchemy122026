@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://duakfme5mibe8"]
+
+[ext_resource type="Texture2D" uid="uid://gbt6d775fjsd" path="res://assets/I woke up with Santa’s Bag And now I’m Forced to do his job for Him.png" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://spm86qbjqaop" path="res://assets/NEW GAME.png" id="2_bqqt6"]
+[ext_resource type="Script" uid="uid://cafq365ctrkwd" path="res://scenes/new_game_btn.gd" id="3_wu84c"]
+
+[node name="MainMenu" type="Control" unique_id=371187288]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainScreen" type="TextureRect" parent="." unique_id=1750328227]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("1_l6cm7")
+expand_mode = 1
+
+[node name="NewGameBtn" type="TextureButton" parent="." unique_id=2036079886]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 502.0
+offset_right = 475.0
+offset_bottom = 626.0
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("2_bqqt6")
+script = ExtResource("3_wu84c")
